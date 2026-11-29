@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../utils/konstanta.dart';
+import '../widgets/tombol_utama.dart';
 
 /// Layar masuk (Login Screen).
 /// Ditugaskan kepada: @aureelnp (ISSUE-03).
@@ -217,12 +218,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                   },
                                 ),
                                 const SizedBox(height: 24),
-                                SizedBox(
-                                  width: double.infinity,
-                                  child: ElevatedButton(
-                                    onPressed: _masuk,
-                                    child: const Text('Masuk'),
-                                  ),
+                                TombolUtama(
+                                  label: 'Masuk',
+                                  onPressed: _masuk,
                                 ),
                               ],
                             ),

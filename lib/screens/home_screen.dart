@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../data/data_resep.dart';
 import '../models/resep.dart';
 import '../utils/konstanta.dart';
+import '../widgets/kartu_resep.dart';
+import '../widgets/tombol_utama.dart';
 
 /// Layar utama aplikasi (HomeScreen).
 ///
@@ -284,25 +286,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       const SizedBox(height: 16),
                       _barisKategori(),
                       const SizedBox(height: 16),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Text(
-                            'Resep Rekomendasi Populer',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: WarnaAplikasi.teksUtama,
-                            ),
-                          ),
-                          Text(
-                            '${hasil.length} masakan',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: WarnaAplikasi.teksSekunder,
-                            ),
-                          ),
-                        ],
+                      JudulBagian(
+                        judul: 'Resep Rekomendasi Populer',
+                        subjudul: '${hasil.length} masakan',
                       ),
                       const SizedBox(height: 10),
                     ],
@@ -329,9 +315,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         final resep = hasil[index];
                         return SizedBox(
                           width: lebarKartu,
-                          child: _KartuResepHome(
+                          child: KartuResep(
                             resep: resep,
-                            onFavorit: () => _ubahFavorit(resep),
+                            onToggleFavorit: () => _ubahFavorit(resep),
                             onTap: () => _bukaDetail(resep, index),
                           ),
                         );
@@ -345,22 +331,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text(
-                              'Jelajahi Semua Resep',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: WarnaAplikasi.teksUtama,
-                              ),
-                            ),
-                            TextButton(
-                              onPressed: _bukaKategori,
-                              child: const Text('Katalog Lengkap →'),
-                            ),
-                          ],
+                        JudulBagian(
+                          judul: 'Jelajahi Semua Resep',
+                          onAksi: _bukaKategori,
                         ),
                         const SizedBox(height: 8),
                         ListView.builder(
@@ -499,14 +472,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   style: TextStyle(fontSize: 12, color: Colors.white70),
                 ),
                 const SizedBox(height: 12),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: WarnaAplikasi.primer,
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  ),
+                TombolUtama(
+                  label: 'Lihat Kategori',
                   onPressed: _bukaKategori,
-                  child: const Text('Lihat Kategori'),
+                  lebarPenuh: false,
+                  warnaLatar: Colors.white,
+                  warnaTeks: WarnaAplikasi.primer,
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 ),
               ],
             ),
@@ -585,9 +557,10 @@ class _HomeScreenState extends State<HomeScreen> {
               style: TextStyle(fontSize: 13, color: WarnaAplikasi.teksSekunder),
             ),
             const SizedBox(height: 16),
-            ElevatedButton.icon(
-              icon: const Icon(Icons.refresh),
-              label: const Text('Reset Filter'),
+            TombolUtama(
+              label: 'Reset Filter',
+              ikon: Icons.refresh,
+              lebarPenuh: false,
               onPressed: () {
                 _cariController.clear();
                 setState(() {
@@ -595,173 +568,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   _kategoriAktif = 'Semua';
                 });
               },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Widget Kartu Resep untuk tampilan horizontal HomeScreen.
-class _KartuResepHome extends StatelessWidget {
-  const _KartuResepHome({
-    required this.resep,
-    required this.onTap,
-    required this.onFavorit,
-  });
-
-  final Resep resep;
-  final VoidCallback onTap;
-  final VoidCallback onFavorit;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 2,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              flex: 5,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Image.asset(
-                    resep.gambar,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(
-                      color: WarnaAplikasi.primer.withValues(alpha: 0.1),
-                      child: const Icon(
-                        Icons.restaurant,
-                        size: 40,
-                        color: WarnaAplikasi.primer,
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: 8,
-                    left: 8,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.6),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        resep.kategori,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: 6,
-                    right: 6,
-                    child: Material(
-                      color: Colors.white,
-                      shape: const CircleBorder(),
-                      elevation: 2,
-                      child: InkWell(
-                        customBorder: const CircleBorder(),
-                        onTap: onFavorit,
-                        child: Padding(
-                          padding: const EdgeInsets.all(6.0),
-                          child: Icon(
-                            resep.favorit
-                                ? Icons.favorite
-                                : Icons.favorite_border,
-                            size: 18,
-                            color: resep.favorit
-                                ? WarnaAplikasi.primer
-                                : Colors.grey,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              flex: 4,
-              child: Padding(
-                padding: const EdgeInsets.all(10.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          resep.nama,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: WarnaAplikasi.teksUtama,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          resep.deskripsi,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 11,
-                            color: WarnaAplikasi.teksSekunder,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.timer_outlined,
-                          size: 14,
-                          color: WarnaAplikasi.aksen,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          '${resep.durasiMenit} mnt',
-                          style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: WarnaAplikasi.teksSekunder,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        const Icon(
-                          Icons.restaurant_outlined,
-                          size: 14,
-                          color: WarnaAplikasi.aksen,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          '${resep.porsi} porsi',
-                          style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: WarnaAplikasi.teksSekunder,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
             ),
           ],
         ),
