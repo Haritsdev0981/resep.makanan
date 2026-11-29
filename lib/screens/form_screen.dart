@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/data_resep.dart';
 import '../models/resep.dart';
 import '../utils/konstanta.dart';
+import '../widgets/tombol_utama.dart';
 
 /// Halaman form tambah resep masakan baru.
 /// Ditugaskan kepada: @aureelnp (ISSUE-06).
@@ -355,13 +356,10 @@ class _FormScreenState extends State<FormScreen> {
                         const SizedBox(height: 28),
 
                         // Tombol Aksi Simpan & Batal
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton.icon(
-                            onPressed: _simpanResep,
-                            icon: const Icon(Icons.save_outlined),
-                            label: const Text('Simpan Resep Masakan'),
-                          ),
+                        TombolUtama(
+                          label: 'Simpan Resep Masakan',
+                          ikon: Icons.save_outlined,
+                          onPressed: _simpanResep,
                         ),
                         const SizedBox(height: 12),
                         SizedBox(
