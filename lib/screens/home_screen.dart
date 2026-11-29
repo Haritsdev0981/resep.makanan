@@ -137,6 +137,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         );
+    } else if (mounted) {
+      setState(() {});
     }
   }
 
